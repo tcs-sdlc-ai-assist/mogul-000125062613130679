@@ -1,0 +1,295 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════
+   Mogul Design Tokens — CSS Custom Properties
+   Dark-mode-first (design-modern house style)
+   ═══════════════════════════════════════════════════════════ */
+
+@layer base {
+  /* ── Dark theme (default) ── */
+  :root {
+    --background: 18 14 8;
+    --surface: 30 23 16;
+    --surface-elevated: 42 32 22;
+    --foreground: 245 240 235;
+    --foreground-muted: 168 155 140;
+    --border: 55 45 32;
+    --primary: 245 158 11;
+    --primary-hover: 217 119 6;
+    --secondary: 251 191 36;
+    --income: 52 211 153;
+    --danger: 239 68 68;
+    --warning: 245 158 11;
+    --info: 96 165 250;
+    --ring: 245 158 11;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --radius-pill: 9999px;
+  }
+
+  /* ── Light theme ── */
+  .light {
+    --background: 255 251 245;
+    --surface: 245 240 232;
+    --surface-elevated: 255 255 255;
+    --foreground: 30 23 16;
+    --foreground-muted: 120 110 95;
+    --border: 220 210 195;
+    --primary: 217 119 6;
+    --primary-hover: 180 95 0;
+    --secondary: 245 158 11;
+    --income: 16 185 129;
+    --danger: 220 38 38;
+    --warning: 217 119 6;
+    --info: 59 130 246;
+    --ring: 217 119 6;
+  }
+
+  /* ── Base reset & typography ── */
+  *,
+  *::before,
+  *::after {
+    @apply border-border/20;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* ── Headings ── */
+  h1 {
+    @apply text-4xl font-extrabold tracking-tight text-foreground;
+  }
+
+  h2 {
+    @apply text-3xl font-bold tracking-tight text-foreground;
+  }
+
+  h3 {
+    @apply text-2xl font-semibold text-foreground;
+  }
+
+  h4 {
+    @apply text-xl font-semibold text-foreground;
+  }
+
+  /* ── Links ── */
+  a {
+    @apply text-primary hover:text-primary-hover transition-colors duration-200;
+  }
+
+  /* ── Selection ── */
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+
+  /* ── Focus ring (global) ── */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring/60 ring-offset-2 ring-offset-background;
+  }
+
+  /* ── Default form controls ── */
+  input,
+  select,
+  textarea {
+    @apply rounded-md border border-border bg-surface px-3 py-2 text-foreground
+           placeholder:text-foreground-muted/60
+           focus:outline-none focus:ring-2 focus:ring-ring/50 focus:border-primary
+           transition-all duration-200;
+  }
+
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  input[aria-invalid='true'],
+  select[aria-invalid='true'],
+  textarea[aria-invalid='true'] {
+    @apply border-danger ring-danger/30;
+  }
+
+  /* ── Scrollbar styling (Webkit) ── */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border/40 rounded-pill;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-border/60;
+  }
+
+  /* ── Reduced motion ── */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Component layer — reusable utility classes
+   ═══════════════════════════════════════════════════════════ */
+
+@layer components {
+  /* ── Glass surface ── */
+  .glass {
+    @apply bg-surface/70 backdrop-blur-[12px] border border-border/30;
+  }
+
+  /* ── Gradient text ── */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+
+  /* ── Shimmer skeleton ── */
+  .skeleton {
+    @apply bg-gradient-to-r from-surface via-surface-elevated to-surface
+           bg-[length:200%_100%] animate-shimmer rounded-md;
+  }
+
+  /* ── Card base ── */
+  .card {
+    @apply bg-surface-elevated rounded-lg border border-border/30 shadow-soft
+           transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply hover:shadow-soft-md hover:-translate-y-0.5 hover:border-border/50;
+  }
+
+  /* ── Button base variants ── */
+  .btn-primary {
+    @apply bg-gradient-to-br from-primary to-primary-hover text-background
+           font-semibold rounded-pill px-6 py-2.5 shadow-glow
+           hover:shadow-glow-lg hover:-translate-y-0.5
+           active:translate-y-0 active:shadow-glow
+           focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-glow
+           transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-surface-elevated/80 backdrop-blur-sm border border-border/40
+           text-foreground font-medium rounded-pill px-6 py-2.5
+           hover:bg-surface-elevated hover:border-border/60
+           focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply text-foreground font-medium rounded-pill px-6 py-2.5
+           hover:bg-surface-elevated/60
+           focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background
+           disabled:opacity-50 disabled:cursor-not-allowed
+           transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply bg-danger text-white font-semibold rounded-pill px-6 py-2.5
+           shadow-glow-danger hover:shadow-lg hover:-translate-y-0.5
+           active:translate-y-0
+           focus-visible:ring-2 focus-visible:ring-danger/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0
+           transition-all duration-200;
+  }
+
+  /* ── Alert variants ── */
+  .alert-info {
+    @apply bg-info/10 border border-info/30 text-info rounded-lg p-4;
+  }
+
+  .alert-success {
+    @apply bg-income/10 border border-income/30 text-income rounded-lg p-4;
+  }
+
+  .alert-warning {
+    @apply bg-warning/10 border border-warning/30 text-warning rounded-lg p-4;
+  }
+
+  .alert-danger {
+    @apply bg-danger/10 border border-danger/30 text-danger rounded-lg p-4;
+  }
+
+  /* ── Status badge ── */
+  .badge {
+    @apply inline-flex items-center rounded-pill px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary/15 text-primary;
+  }
+
+  .badge-income {
+    @apply badge bg-income/15 text-income;
+  }
+
+  .badge-danger {
+    @apply badge bg-danger/15 text-danger;
+  }
+
+  .badge-info {
+    @apply badge bg-info/15 text-info;
+  }
+
+  .badge-neutral {
+    @apply badge bg-foreground-muted/15 text-foreground-muted;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Utility layer — one-off helpers
+   ═══════════════════════════════════════════════════════════ */
+
+@layer utilities {
+  /* ── Hide scrollbar but keep scrolling ── */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ── Gradient border trick ── */
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgb(var(--primary)), rgb(var(--secondary)));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
